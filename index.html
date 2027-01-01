@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>Catálogo de Pods</title>
-<meta name="description" content="Escolha o modelo e o sabor e peça pelo WhatsApp.">
+<meta name="description" content="Escolha o modelo e o sabor, coloque na sacolinha e peça pelo WhatsApp.">
 <style>
 :root{
   color-scheme:light dark;
   --bg:#f4f4f6; --card:#fff; --ink:#141418; --mut:#5c5c66; --line:#e2e2e8;
   --sel:#0a7d4f; --sel-bg:#e6f5ee; --chip:#eeeef2;
+  --green:#1fae55; --blue:#2563eb;
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#0c0c10;--card:#17171e;--ink:#f2f2f5;--mut:#a3a3ae;--line:#26262f;
@@ -18,11 +19,16 @@
 }
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-main{max-width:860px;margin:0 auto;padding:16px 14px 140px}
+main{max-width:860px;margin:0 auto;padding:16px 14px 300px}
 .intro{padding:6px 2px 16px}
 .intro h1{font-size:26px;letter-spacing:-.02em}
 .intro p{color:var(--mut);margin-top:4px;font-size:15px}
 .age{display:inline-block;margin-top:10px;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bagbtn{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 15px;font:700 15px system-ui;cursor:pointer;min-height:42px;flex:none}
+.bagbtn svg{width:19px;height:19px;flex:none}
+.bagbtn .n{background:var(--green);color:#fff;border-radius:999px;min-width:23px;height:23px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:0 6px}
+.bagbtn.empty .n{background:var(--chip);color:var(--mut)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;color:inherit;font:inherit;cursor:pointer;padding:0;width:100%}
@@ -33,6 +39,7 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 140px}
 .card h2{font-size:16px;letter-spacing:-.01em}
 .card .pr{font-size:20px;font-weight:800;margin-top:2px}
 .card .inf{color:var(--mut);font-size:13px;margin-top:2px}
+.card .inf .inbag{color:var(--sel);font-weight:700}
 [hidden]{display:none!important}
 .back{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;font:600 15px system-ui;cursor:pointer;min-height:42px}
 .det{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -51,17 +58,45 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 140px}
 .fl .nm{font-weight:700;font-size:15.5px}
 .fl .tr{color:var(--mut);font-size:13.5px}
 .fl .cd{color:var(--mut);font-size:11.5px;font-weight:600;letter-spacing:.04em}
+.fl .cd .inbag{color:var(--sel)}
 .fl .st{flex:none;background:var(--chip);border-radius:999px;padding:3px 9px;font-size:12.5px;font-weight:700;color:var(--mut)}
 .fl.sel{border-color:var(--sel);background:var(--sel-bg)}
 .fl.sel .st{background:var(--sel);color:#fff}
 .fl:disabled{opacity:.45;cursor:not-allowed}
 .fl:disabled .nm{text-decoration:line-through}
+.fl:disabled.full{opacity:.75}
+.fl:disabled.full .nm{text-decoration:none}
+.fl:disabled.full .st{background:var(--sel-bg);color:var(--sel)}
+.cartwrap{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.cartwrap h2{font-size:24px;letter-spacing:-.02em;margin-bottom:4px}
+.cartwrap .hint{color:var(--mut);font-size:14.5px;margin-bottom:8px}
+.citem{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.citem img{width:56px;height:56px;object-fit:cover;border-radius:12px;background:#fff;display:block}
+.citem .nm{font-weight:700;font-size:15.5px}
+.citem .tr{color:var(--mut);font-size:13.5px}
+.citem .cd{color:var(--mut);font-size:11.5px;font-weight:600;letter-spacing:.04em}
+.citem .sub{font-weight:800;font-size:16px;text-align:right;white-space:nowrap}
+.citem .ctrl{grid-column:2/4;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+.qty button{width:38px;height:38px;border:0;border-radius:999px;background:var(--chip);color:var(--ink);font-size:20px;font-weight:700;cursor:pointer;line-height:1}
+.qty button:disabled{opacity:.35;cursor:not-allowed}
+.qty .q{min-width:30px;text-align:center;font-weight:800;font-size:16px}
+.qtylbl{color:var(--mut);font-size:14px;font-weight:600}
+.remove{background:none;border:0;color:#d33;font:600 14.5px system-ui;cursor:pointer;padding:8px 2px;min-height:40px}
+.totalrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:2px solid var(--line);padding-top:14px;margin-top:2px;font-size:17px}
+.totalrow b{font-size:24px}
+.copybtn{display:block;margin:12px auto 0;background:none;border:0;color:var(--mut);font:600 13.5px system-ui;text-decoration:underline;cursor:pointer;padding:8px;min-height:40px}
+.emptycart{text-align:center;color:var(--mut);padding:26px 10px 14px;font-size:15.5px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);
   padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .bar .in{max-width:860px;margin:0 auto}
 .bar .sum{font-size:14px;color:var(--mut);margin-bottom:8px}
 .bar .sum b{color:var(--ink)}
-.wa{display:block;text-align:center;background:#1fae55;color:#fff;text-decoration:none;font-weight:800;font-size:17px;border-radius:14px;padding:15px;min-height:54px}
+.bar .qtyrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-align:center;color:#fff;text-decoration:none;font-weight:800;font-size:17px;border:0;border-radius:14px;padding:15px;min-height:54px;cursor:pointer;font-family:system-ui}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.green{background:var(--green)}
+.btn.blue{background:var(--blue);margin-top:9px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:22px 10px 4px}
 </style>
 </head>
@@ -69,8 +104,11 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:22px 10px 4px}
 <main>
   <section id="home">
     <div class="intro">
-      <h1>Escolha seu pod</h1>
-      <p>Toque no modelo, escolha o sabor e peça direto no WhatsApp.</p>
+      <div class="toprow">
+        <h1>Escolha seu pod</h1>
+        <button class="bagbtn empty" data-bag aria-label="Ver sacolinha"></button>
+      </div>
+      <p>Toque no modelo, escolha o sabor e coloque na sacolinha. Dá pra levar mais de um e pedir tudo junto no WhatsApp.</p>
       <span class="age">Produto para maiores de 18 anos</span>
     </div>
     <div class="grid" id="grid"></div>
@@ -78,7 +116,10 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:22px 10px 4px}
   </section>
 
   <section id="detail" hidden>
-    <button class="back" id="back">← Todos os modelos</button>
+    <div class="toprow">
+      <button class="back" id="back">← Todos os modelos</button>
+      <button class="bagbtn empty" data-bag aria-label="Ver sacolinha"></button>
+    </div>
     <div class="det">
       <div class="ph"><img id="dimg" alt=""><span class="puffs" id="dpuffs"></span></div>
       <div class="b">
@@ -89,13 +130,23 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:22px 10px 4px}
       </div>
     </div>
   </section>
+
+  <section id="cart" hidden>
+    <div class="toprow">
+      <button class="back" id="cartback">← Continuar</button>
+      <button class="bagbtn empty" data-bag aria-label="Ver sacolinha"></button>
+    </div>
+    <div class="cartwrap">
+      <h2>Sua sacolinha</h2>
+      <p class="hint" id="carthint">Confira os itens e peça tudo junto no WhatsApp.</p>
+      <div id="cartitems"></div>
+      <div id="cartfoot"></div>
+    </div>
+  </section>
 </main>
 
 <div class="bar" id="bar" hidden>
-  <div class="in">
-    <div class="sum" id="sum"></div>
-    <a class="wa" id="wa" href="#" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
-  </div>
+  <div class="in" id="barin"></div>
 </div>
 
 <script>
@@ -145,67 +196,216 @@ var MODELS = [
   ["🥝","Kiwi Passion Guava Ice + Strawberry Ice","Kiwi, maracujá e goiaba gelados + morango gelado",0],
   ["🌿","Ice Mint + Peach Grape","Menta gelada + pêssego e uva",1]]}
 ];
+var BAG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>';
 function brl(v){return "R$ "+v.toFixed(2).replace(".",",")}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function pad(n){return (n<10?"0":"")+n}
 var grid=document.getElementById("grid"), home=document.getElementById("home"),
-    detail=document.getElementById("detail"), bar=document.getElementById("bar"),
-    wa=document.getElementById("wa"), current=null;
+    detail=document.getElementById("detail"), cartSec=document.getElementById("cart"),
+    bar=document.getElementById("bar"), barin=document.getElementById("barin");
+var view="home", currentModel=null, selected=null, cart={};
 
-MODELS.forEach(function(m,i){
-  var units=m.flavors.reduce(function(a,f){return a+f[3]},0);
-  var avail=m.flavors.filter(function(f){return f[3]>0}).length;
-  var b=document.createElement("button"); b.className="card";
-  b.innerHTML='<div class="ph"><img src="'+m.img+'" alt="'+esc(m.name)+'" loading="'+(i<4?"eager":"lazy")+'">'+
-    '<span class="puffs">'+m.puffs+'</span></div>'+
-    '<div class="b"><h2>'+esc(m.name)+'</h2><div class="pr">'+brl(m.price)+'</div>'+
-    '<div class="inf">'+avail+(avail===1?" sabor":" sabores")+" · "+units+" un.</div></div>";
-  b.onclick=function(){openModel(i)};
-  grid.appendChild(b);
-});
+function cartList(){return Object.keys(cart).map(function(k){return cart[k]})}
+function cartCount(){return cartList().reduce(function(a,it){return a+it.qty},0)}
+function cartTotal(){return cartList().reduce(function(a,it){return a+it.qty*it.m.price},0)}
+function inCart(code){return cart[code]?cart[code].qty:0}
+function flavorLabel(f){return f[1]+(f[2]?" ("+f[2]+")":"")}
 
-function updateWa(){
-  if(!current) return;
-  var m=current.m, f=current.f;
-  var sabor=f[1]+(f[2]?" ("+f[2]+")":"");
-  var msg="Olá! Quero o "+m.name+" ("+m.puffs+") — "+sabor+" — "+brl(m.price)+" ["+current.code+"]";
-  wa.href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+function renderBagButtons(){
+  var n=cartCount();
+  document.querySelectorAll("[data-bag]").forEach(function(b){
+    b.className="bagbtn"+(n?"":" empty");
+    b.innerHTML=BAG+"Sacolinha"+'<span class="n">'+n+"</span>";
+    b.onclick=function(){showView("cart")};
+  });
+}
+
+function renderGrid(){
+  grid.innerHTML="";
+  MODELS.forEach(function(m,i){
+    var units=m.flavors.reduce(function(a,f){return a+f[3]},0);
+    var avail=m.flavors.filter(function(f){return f[3]>0}).length;
+    var bagged=m.flavors.reduce(function(a,f,j){return a+inCart(m.code+"-"+pad(j+1))},0);
+    var b=document.createElement("button"); b.className="card";
+    b.innerHTML='<div class="ph"><img src="'+m.img+'" alt="'+esc(m.name)+'" loading="'+(i<4?"eager":"lazy")+'">'+
+      '<span class="puffs">'+m.puffs+'</span></div>'+
+      '<div class="b"><h2>'+esc(m.name)+'</h2><div class="pr">'+brl(m.price)+'</div>'+
+      '<div class="inf">'+avail+(avail===1?" sabor":" sabores")+" · "+units+" un."+
+      (bagged?' · <span class="inbag">'+bagged+" na sacolinha</span>":"")+"</div></div>";
+    b.onclick=function(){openModel(i)};
+    grid.appendChild(b);
+  });
+}
+
+function showView(v){
+  view=v;
+  home.hidden=v!=="home";
+  detail.hidden=v!=="detail";
+  cartSec.hidden=v!=="cart";
+  if(v!=="detail") selected=null;
+  if(v==="home") renderGrid();
+  if(v==="cart") renderCart();
+  renderBagButtons();
+  renderBar();
+  window.scrollTo(0,0);
 }
 
 function openModel(i){
-  var m=MODELS[i];
-  document.getElementById("dimg").src=m.img;
-  document.getElementById("dimg").alt=m.name;
-  document.getElementById("dpuffs").textContent=m.puffs;
-  document.getElementById("dname").textContent=m.name;
-  document.getElementById("dprice").textContent=brl(m.price);
-  var box=document.getElementById("flavors"); box.innerHTML="";
-  bar.hidden=true; current=null;
+  currentModel=MODELS[i];
+  selected=null;
+  document.getElementById("dimg").src=currentModel.img;
+  document.getElementById("dimg").alt=currentModel.name;
+  document.getElementById("dpuffs").textContent=currentModel.puffs;
+  document.getElementById("dname").textContent=currentModel.name;
+  document.getElementById("dprice").textContent=brl(currentModel.price);
+  renderFlavors();
+  showView("detail");
+}
+
+function renderFlavors(){
+  var m=currentModel, box=document.getElementById("flavors");
+  box.innerHTML="";
   m.flavors.forEach(function(f,j){
     var code=m.code+"-"+pad(j+1);
+    var bagged=inCart(code), rest=f[3]-bagged;
     var b=document.createElement("button"); b.className="fl";
-    var stock=f[3]<=0?"Esgotado":(f[3]===1?"Última un.":f[3]+" un.");
+    if(selected&&selected.code===code) b.classList.add("sel");
+    var stock;
+    if(f[3]<=0) stock="Esgotado";
+    else if(rest<=0) stock="Na sacolinha";
+    else if(bagged>0) stock="Restam "+rest;
+    else stock=f[3]===1?"Última un.":f[3]+" un.";
     b.innerHTML='<span class="em">'+f[0]+'</span><span class="tx"><span class="nm">'+esc(f[1])+"</span>"+
       (f[2]?'<br><span class="tr">'+esc(f[2])+"</span>":"")+
-      '<br><span class="cd">'+code+'</span></span><span class="st">'+stock+"</span>";
-    if(f[3]<=0){b.disabled=true}
+      '<br><span class="cd">'+code+(bagged?' · <span class="inbag">'+bagged+" na sacolinha</span>":"")+
+      '</span></span><span class="st">'+stock+"</span>";
+    if(rest<=0){b.disabled=true; if(f[3]>0)b.classList.add("full")}
     else b.onclick=function(){
-      box.querySelectorAll(".fl").forEach(function(x){x.classList.remove("sel")});
-      b.classList.add("sel");
-      current={m:m,f:f,code:code};
-      var sabor=f[1]+(f[2]?" ("+f[2]+")":"");
-      document.getElementById("sum").innerHTML="<b>"+esc(m.name)+"</b> · "+m.puffs+" · "+esc(sabor)+" · <b>"+brl(m.price)+"</b>";
-      updateWa();
-      bar.hidden=false;
+      selected={m:m,f:f,code:code,qty:1,max:rest};
+      renderFlavors();
+      renderBar();
     };
     box.appendChild(b);
   });
-  home.hidden=true; detail.hidden=false;
-  window.scrollTo(0,0);
 }
-document.getElementById("back").onclick=function(){
-  detail.hidden=true; home.hidden=false; bar.hidden=true; current=null; window.scrollTo(0,0);
-};
+
+function addSelected(goTo){
+  if(!selected) return;
+  var it=cart[selected.code];
+  if(it) it.qty=Math.min(it.f[3],it.qty+selected.qty);
+  else cart[selected.code]={m:selected.m,f:selected.f,code:selected.code,qty:Math.min(selected.f[3],selected.qty)};
+  selected=null;
+  showView(goTo);
+}
+
+function waMessage(){
+  var lines=cartList().map(function(it){
+    return it.qty+"x "+it.m.name+" ("+it.m.puffs+") — "+flavorLabel(it.f)+" — "+brl(it.qty*it.m.price)+" ["+it.code+"]";
+  });
+  return "Olá! Quero:\n"+lines.join("\n")+"\nTotal: "+brl(cartTotal());
+}
+
+function renderCart(){
+  var box=document.getElementById("cartitems"), foot=document.getElementById("cartfoot");
+  var items=cartList();
+  box.innerHTML=""; foot.innerHTML="";
+  document.getElementById("carthint").textContent=items.length?
+    "Confira os itens e peça tudo junto no WhatsApp.":
+    "Você ainda não colocou nada aqui.";
+  if(!items.length){
+    box.innerHTML='<div class="emptycart">Sua sacolinha está vazia.<br>Escolha um modelo e um sabor pra começar.</div>';
+    return;
+  }
+  items.forEach(function(it){
+    var d=document.createElement("div"); d.className="citem";
+    d.innerHTML='<img src="'+it.m.img+'" alt="'+esc(it.m.name)+'">'+
+      '<div><div class="nm">'+esc(it.m.name)+" · "+it.m.puffs+'</div>'+
+      '<div class="tr">'+it.f[0]+" "+esc(flavorLabel(it.f))+'</div>'+
+      '<div class="cd">'+it.code+" · "+brl(it.m.price)+" cada</div></div>"+
+      '<div class="sub">'+brl(it.qty*it.m.price)+"</div>"+
+      '<div class="ctrl"><span class="qty">'+
+      '<button data-dec aria-label="Tirar um" '+(it.qty<=1?"disabled":"")+'>−</button>'+
+      '<span class="q">'+it.qty+"</span>"+
+      '<button data-inc aria-label="Colocar mais um" '+(it.qty>=it.f[3]?"disabled":"")+'>+</button></span>'+
+      (it.qty>=it.f[3]?'<span class="qtylbl">máximo do estoque</span>':"")+
+      '<button class="remove" data-remove>Remover</button></div>';
+    d.querySelector("[data-dec]").onclick=function(){changeQty(it.code,-1)};
+    d.querySelector("[data-inc]").onclick=function(){changeQty(it.code,1)};
+    d.querySelector("[data-remove]").onclick=function(){
+      delete cart[it.code]; renderCart(); renderBagButtons(); renderBar();
+    };
+    box.appendChild(d);
+  });
+  foot.innerHTML='<div class="totalrow"><span>Total ('+cartCount()+(cartCount()===1?" item":" itens")+')</span><b>'+brl(cartTotal())+"</b></div>"+
+    '<button class="copybtn" id="copybtn">Copiar mensagem do pedido</button>';
+  document.getElementById("copybtn").onclick=function(){
+    var btn=this, msg=waMessage();
+    function done(){btn.textContent="Mensagem copiada ✓"; setTimeout(function(){btn.textContent="Copiar mensagem do pedido"},2000)}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(msg).then(done,function(){fallback()});
+    } else fallback();
+    function fallback(){
+      var t=document.createElement("textarea"); t.value=msg; document.body.appendChild(t);
+      t.select(); try{document.execCommand("copy"); done()}catch(e){}
+      document.body.removeChild(t);
+    }
+  };
+}
+
+function changeQty(code,delta){
+  var it=cart[code]; if(!it) return;
+  it.qty=Math.max(1,Math.min(it.f[3],it.qty+delta));
+  renderCart(); renderBagButtons(); renderBar();
+}
+
+function renderBar(){
+  var n=cartCount();
+  if(view==="detail"&&selected){
+    var m=selected.m, f=selected.f, bagged=inCart(selected.code);
+    var html='<div class="sum"><b>'+esc(m.name)+"</b> · "+m.puffs+" · "+esc(flavorLabel(f))+
+      (bagged?" · já tem "+bagged+" na sacolinha":"")+
+      " · <b>"+brl(m.price*selected.qty)+"</b></div>";
+    if(selected.max>1){
+      html+='<div class="qtyrow"><span class="qtylbl">Quantidade</span><span class="qty">'+
+        '<button id="qdec" aria-label="Tirar um" '+(selected.qty<=1?"disabled":"")+'>−</button>'+
+        '<span class="q">'+selected.qty+"</span>"+
+        '<button id="qinc" aria-label="Colocar mais um" '+(selected.qty>=selected.max?"disabled":"")+'>+</button></span></div>';
+    }
+    html+='<button class="btn green" id="addbag">'+BAG+"Adicionar à sacolinha</button>"+
+      '<button class="btn blue" id="addcont">Adicionar e continuar comprando</button>';
+    barin.innerHTML=html; bar.hidden=false;
+    if(selected.max>1){
+      document.getElementById("qdec").onclick=function(){selected.qty=Math.max(1,selected.qty-1);renderBar()};
+      document.getElementById("qinc").onclick=function(){selected.qty=Math.min(selected.max,selected.qty+1);renderBar()};
+    }
+    document.getElementById("addbag").onclick=function(){addSelected("cart")};
+    document.getElementById("addcont").onclick=function(){addSelected("home")};
+    return;
+  }
+  if(view==="cart"){
+    if(!n){bar.hidden=true;barin.innerHTML="";return}
+    barin.innerHTML='<div class="sum">Sacolinha: <b>'+n+(n===1?" item":" itens")+"</b> · Total <b>"+brl(cartTotal())+"</b></div>"+
+      '<a class="btn green" href="https://wa.me/'+WA+"?text="+encodeURIComponent(waMessage())+'" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>'+
+      '<button class="btn blue" id="contbuy">Continuar comprando</button>';
+    bar.hidden=false;
+    document.getElementById("contbuy").onclick=function(){showView("home")};
+    return;
+  }
+  if(n){
+    barin.innerHTML='<div class="sum">Sacolinha: <b>'+n+(n===1?" item":" itens")+"</b> · Total <b>"+brl(cartTotal())+"</b></div>"+
+      '<button class="btn green" id="seebag">'+BAG+"Ver sacolinha e pedir</button>";
+    bar.hidden=false;
+    document.getElementById("seebag").onclick=function(){showView("cart")};
+    return;
+  }
+  bar.hidden=true; barin.innerHTML="";
+}
+
+document.getElementById("back").onclick=function(){showView("home")};
+document.getElementById("cartback").onclick=function(){showView("home")};
+renderGrid();
+renderBagButtons();
+renderBar();
 </script>
 </body>
 </html>
