@@ -98,9 +98,26 @@ main{max-width:860px;margin:0 auto;padding:16px 14px 300px}
 .btn.green{background:var(--green)}
 .btn.blue{background:var(--blue);margin-top:9px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:22px 10px 4px}
+body.locked{overflow:hidden}
+.agegate{position:fixed;inset:0;z-index:100;background:rgba(10,10,14,.72);display:flex;align-items:center;justify-content:center;padding:18px}
+.agegate .box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;max-width:420px;width:100%;padding:28px 24px 24px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.agegate .badge{width:64px;height:64px;margin:0 auto 16px;border:3px solid #d33;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:900;color:#d33}
+.agegate h2{font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.agegate p{color:var(--mut);font-size:15.5px;margin:10px 0 22px}
+.agegate .btn{font-size:16.5px}
+.agegate .no{margin-top:10px;background:var(--chip);color:var(--ink);border:1px solid var(--line)}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="agegate" id="agegate" role="dialog" aria-modal="true" aria-labelledby="agetitle" aria-describedby="agetext">
+  <div class="box" id="agebox">
+    <div class="badge" aria-hidden="true">18+</div>
+    <h2 id="agetitle">Você tem 18 anos ou mais?</h2>
+    <p id="agetext">Este site é destinado somente a maiores de 18 anos. Confirme sua idade para continuar.</p>
+    <button class="btn green" id="ageyes" type="button">Sim, tenho 18 anos ou mais</button>
+    <button class="btn no" id="ageno" type="button">Não tenho 18 anos</button>
+  </div>
+</div>
 <main>
   <section id="home">
     <div class="intro">
@@ -401,6 +418,17 @@ function renderBar(){
   bar.hidden=true; barin.innerHTML="";
 }
 
+document.getElementById("ageyes").onclick=function(){
+  var gate=document.getElementById("agegate");
+  gate.parentNode.removeChild(gate);
+  document.body.classList.remove("locked");
+};
+document.getElementById("ageno").onclick=function(){
+  document.getElementById("agebox").innerHTML=
+    '<div class="badge" aria-hidden="true">18+</div>'+
+    "<h2>Acesso não permitido</h2>"+
+    "<p>Este site é somente para maiores de 18 anos.</p>";
+};
 document.getElementById("back").onclick=function(){showView("home")};
 document.getElementById("cartback").onclick=function(){showView("home")};
 renderGrid();
