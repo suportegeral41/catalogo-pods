@@ -240,14 +240,13 @@ function renderBagButtons(){
 function renderGrid(){
   grid.innerHTML="";
   MODELS.forEach(function(m,i){
-    var units=m.flavors.reduce(function(a,f){return a+f[3]},0);
     var avail=m.flavors.filter(function(f){return f[3]>0}).length;
     var bagged=m.flavors.reduce(function(a,f,j){return a+inCart(m.code+"-"+pad(j+1))},0);
     var b=document.createElement("button"); b.className="card";
     b.innerHTML='<div class="ph"><img src="'+m.img+'" alt="'+esc(m.name)+'" loading="'+(i<4?"eager":"lazy")+'">'+
       '<span class="puffs">'+m.puffs+'</span></div>'+
       '<div class="b"><h2>'+esc(m.name)+'</h2><div class="pr">'+brl(m.price)+'</div>'+
-      '<div class="inf">'+avail+(avail===1?" sabor":" sabores")+" · "+units+" un."+
+      '<div class="inf">'+avail+(avail===1?" sabor":" sabores")+
       (bagged?' · <span class="inbag">'+bagged+" na sacolinha</span>":"")+"</div></div>";
     b.onclick=function(){openModel(i)};
     grid.appendChild(b);
@@ -287,15 +286,13 @@ function renderFlavors(){
     var bagged=inCart(code), rest=f[3]-bagged;
     var b=document.createElement("button"); b.className="fl";
     if(selected&&selected.code===code) b.classList.add("sel");
-    var stock;
+    var stock="";
     if(f[3]<=0) stock="Esgotado";
     else if(rest<=0) stock="Na sacolinha";
-    else if(bagged>0) stock="Restam "+rest;
-    else stock=f[3]===1?"Última un.":f[3]+" un.";
     b.innerHTML='<span class="em">'+f[0]+'</span><span class="tx"><span class="nm">'+esc(f[1])+"</span>"+
       (f[2]?'<br><span class="tr">'+esc(f[2])+"</span>":"")+
       '<br><span class="cd">'+code+(bagged?' · <span class="inbag">'+bagged+" na sacolinha</span>":"")+
-      '</span></span><span class="st">'+stock+"</span>";
+      "</span></span>"+(stock?'<span class="st">'+stock+"</span>":"");
     if(rest<=0){b.disabled=true; if(f[3]>0)b.classList.add("full")}
     else b.onclick=function(){
       selected={m:m,f:f,code:code,qty:1,max:rest};
@@ -381,7 +378,8 @@ function renderBar(){
     var m=selected.m, f=selected.f, bagged=inCart(selected.code);
     var html='<div class="sum"><b>'+esc(m.name)+"</b> · "+m.puffs+" · "+esc(flavorLabel(f))+
       (bagged?" · já tem "+bagged+" na sacolinha":"")+
-      " · <b>"+brl(m.price*selected.qty)+"</b></div>";
+      " · <b>"+brl(m.price*selected.qty)+"</b><br>"+
+      (selected.max===1?"Resta 1 unidade desse sabor":"Restam "+selected.max+" unidades desse sabor")+"</div>";
     if(selected.max>1){
       html+='<div class="qtyrow"><span class="qtylbl">Quantidade</span><span class="qty">'+
         '<button id="qdec" aria-label="Tirar um" '+(selected.qty<=1?"disabled":"")+'>−</button>'+
