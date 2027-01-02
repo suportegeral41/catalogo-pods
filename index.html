@@ -129,7 +129,7 @@ body.locked{overflow:hidden}
       <span class="age">Produto para maiores de 18 anos</span>
     </div>
     <div class="grid" id="grid"></div>
-    <footer>Estoque atualizado — sabor esgotado não dá pra selecionar.</footer>
+    <footer>Estoque atualizado.</footer>
   </section>
 
   <section id="detail" hidden>
@@ -241,6 +241,7 @@ function renderGrid(){
   grid.innerHTML="";
   MODELS.forEach(function(m,i){
     var avail=m.flavors.filter(function(f){return f[3]>0}).length;
+    if(!avail) return;
     var bagged=m.flavors.reduce(function(a,f,j){return a+inCart(m.code+"-"+pad(j+1))},0);
     var b=document.createElement("button"); b.className="card";
     b.innerHTML='<div class="ph"><img src="'+m.img+'" alt="'+esc(m.name)+'" loading="'+(i<4?"eager":"lazy")+'">'+
@@ -282,18 +283,18 @@ function renderFlavors(){
   var m=currentModel, box=document.getElementById("flavors");
   box.innerHTML="";
   m.flavors.forEach(function(f,j){
+    if(f[3]<=0) return;
     var code=m.code+"-"+pad(j+1);
     var bagged=inCart(code), rest=f[3]-bagged;
     var b=document.createElement("button"); b.className="fl";
     if(selected&&selected.code===code) b.classList.add("sel");
     var stock="";
-    if(f[3]<=0) stock="Esgotado";
-    else if(rest<=0) stock="Na sacolinha";
+    if(rest<=0) stock="Na sacolinha";
     b.innerHTML='<span class="em">'+f[0]+'</span><span class="tx"><span class="nm">'+esc(f[1])+"</span>"+
       (f[2]?'<br><span class="tr">'+esc(f[2])+"</span>":"")+
       '<br><span class="cd">'+code+(bagged?' · <span class="inbag">'+bagged+" na sacolinha</span>":"")+
       "</span></span>"+(stock?'<span class="st">'+stock+"</span>":"");
-    if(rest<=0){b.disabled=true; if(f[3]>0)b.classList.add("full")}
+    if(rest<=0){b.disabled=true; b.classList.add("full")}
     else b.onclick=function(){
       selected={m:m,f:f,code:code,qty:1,max:rest};
       renderFlavors();
